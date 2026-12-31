@@ -1,0 +1,719 @@
+{
+  "project": "Online Shoppers Purchasing Intention Prediction",
+  "milestone": "Milestone 1 - ML Core",
+  "generated_at": "2026-12-31T05:33:51.940946+00:00",
+  "dataset_info": {
+    "name": "UCI Online Shoppers Purchasing Intention Dataset",
+    "uci_id": 468,
+    "source_url": "https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset",
+    "file": "dataset/online_shoppers_intention.csv",
+    "raw_rows": 12330,
+    "raw_columns": 18,
+    "input_feature_count": 17,
+    "missing_values_raw": 0,
+    "duplicate_rows_found": 125,
+    "duplicates_dropped": true,
+    "rows_after_deduplication": 12205,
+    "numeric_features": [
+      "Administrative",
+      "Administrative_Duration",
+      "Informational",
+      "Informational_Duration",
+      "ProductRelated",
+      "ProductRelated_Duration",
+      "BounceRates",
+      "ExitRates",
+      "PageValues",
+      "SpecialDay"
+    ],
+    "categorical_features": [
+      "Month",
+      "OperatingSystems",
+      "Browser",
+      "Region",
+      "TrafficType",
+      "VisitorType",
+      "Weekend"
+    ],
+    "target_column": "Revenue",
+    "transformed_feature_count": 74
+  },
+  "split_info": {
+    "strategy": "Stratified train/test split (before fitting any preprocessing or resampling)",
+    "test_size": 0.2,
+    "mlp_validation_size_from_train": 0.15,
+    "cv_folds": 5,
+    "random_state": 42,
+    "train_rows": 9764,
+    "test_rows": 2441,
+    "mlp_train_rows": 8299,
+    "mlp_val_rows": 1465
+  },
+  "class_distribution": {
+    "raw": {
+      "total": 12330,
+      "false_count": 10422,
+      "true_count": 1908,
+      "false_pct": 84.53,
+      "true_pct": 15.47
+    },
+    "deduplicated": {
+      "total": 12205,
+      "false_count": 10297,
+      "true_count": 1908,
+      "false_pct": 84.37,
+      "true_pct": 15.63
+    },
+    "train": {
+      "total": 9764,
+      "false_count": 8238,
+      "true_count": 1526,
+      "false_pct": 84.37,
+      "true_pct": 15.63
+    },
+    "test": {
+      "total": 2441,
+      "false_count": 2059,
+      "true_count": 382,
+      "false_pct": 84.35,
+      "true_pct": 15.65
+    }
+  },
+  "models": {
+    "Logistic Regression (Baseline)": {
+      "family": "Traditional ML",
+      "imbalance_strategy": "none",
+      "uses_smote": false,
+      "cv_metrics": {
+        "accuracy": 0.8818,
+        "precision": 0.7436,
+        "recall": 0.3722,
+        "f1_score": 0.4956,
+        "roc_auc": 0.8885,
+        "accuracy_std": 0.0048,
+        "precision_std": 0.0292,
+        "recall_std": 0.028,
+        "f1_score_std": 0.0282,
+        "roc_auc_std": 0.0122
+      },
+      "test_metrics": {
+        "accuracy": 0.8869,
+        "precision": 0.7524,
+        "recall": 0.4136,
+        "f1_score": 0.5338,
+        "roc_auc": 0.8996,
+        "confusion_matrix": [
+          [
+            2007,
+            52
+          ],
+          [
+            224,
+            158
+          ]
+        ],
+        "classification_report": {
+          "No Purchase (False)": {
+            "precision": 0.8995965934558494,
+            "recall": 0.9747450218552696,
+            "f1-score": 0.9356643356643357,
+            "support": 2059.0
+          },
+          "Purchase (True)": {
+            "precision": 0.7523809523809524,
+            "recall": 0.41361256544502617,
+            "f1-score": 0.5337837837837838,
+            "support": 382.0
+          },
+          "accuracy": 0.8869315854158132,
+          "macro avg": {
+            "precision": 0.8259887729184009,
+            "recall": 0.6941787936501479,
+            "f1-score": 0.7347240597240597,
+            "support": 2441.0
+          },
+          "weighted avg": {
+            "precision": 0.8765583407354027,
+            "recall": 0.8869315854158132,
+            "f1-score": 0.8727727458165803,
+            "support": 2441.0
+          }
+        }
+      }
+    },
+    "Logistic Regression (Class Weighted)": {
+      "family": "Traditional ML",
+      "imbalance_strategy": "class_weight='balanced'",
+      "uses_smote": false,
+      "cv_metrics": {
+        "accuracy": 0.8471,
+        "precision": 0.5077,
+        "recall": 0.7536,
+        "f1_score": 0.6066,
+        "roc_auc": 0.8991,
+        "accuracy_std": 0.0108,
+        "precision_std": 0.023,
+        "recall_std": 0.0273,
+        "f1_score_std": 0.024,
+        "roc_auc_std": 0.0119
+      },
+      "test_metrics": {
+        "accuracy": 0.846,
+        "precision": 0.505,
+        "recall": 0.7958,
+        "f1_score": 0.6179,
+        "roc_auc": 0.9097,
+        "confusion_matrix": [
+          [
+            1761,
+            298
+          ],
+          [
+            78,
+            304
+          ]
+        ],
+        "classification_report": {
+          "No Purchase (False)": {
+            "precision": 0.9575856443719413,
+            "recall": 0.8552695483244294,
+            "f1-score": 0.9035402770651616,
+            "support": 2059.0
+          },
+          "Purchase (True)": {
+            "precision": 0.5049833887043189,
+            "recall": 0.7958115183246073,
+            "f1-score": 0.6178861788617886,
+            "support": 382.0
+          },
+          "accuracy": 0.8459647685374846,
+          "macro avg": {
+            "precision": 0.7312845165381301,
+            "recall": 0.8255405333245183,
+            "f1-score": 0.7607132279634752,
+            "support": 2441.0
+          },
+          "weighted avg": {
+            "precision": 0.8867564507361232,
+            "recall": 0.8459647685374846,
+            "f1-score": 0.8588373415822905,
+            "support": 2441.0
+          }
+        }
+      }
+    },
+    "Logistic Regression (SMOTE)": {
+      "family": "Traditional ML",
+      "imbalance_strategy": "SMOTE (train fold only)",
+      "uses_smote": true,
+      "cv_metrics": {
+        "accuracy": 0.8454,
+        "precision": 0.5037,
+        "recall": 0.7582,
+        "f1_score": 0.6052,
+        "roc_auc": 0.8953,
+        "accuracy_std": 0.0078,
+        "precision_std": 0.0165,
+        "recall_std": 0.0203,
+        "f1_score_std": 0.0172,
+        "roc_auc_std": 0.0102
+      },
+      "test_metrics": {
+        "accuracy": 0.8439,
+        "precision": 0.5008,
+        "recall": 0.7906,
+        "f1_score": 0.6132,
+        "roc_auc": 0.9075,
+        "confusion_matrix": [
+          [
+            1758,
+            301
+          ],
+          [
+            80,
+            302
+          ]
+        ],
+        "classification_report": {
+          "No Purchase (False)": {
+            "precision": 0.956474428726877,
+            "recall": 0.8538125303545411,
+            "f1-score": 0.9022324865280985,
+            "support": 2059.0
+          },
+          "Purchase (True)": {
+            "precision": 0.5008291873963516,
+            "recall": 0.7905759162303665,
+            "f1-score": 0.6131979695431472,
+            "support": 382.0
+          },
+          "accuracy": 0.8439164276935682,
+          "macro avg": {
+            "precision": 0.7286518080616143,
+            "recall": 0.8221942232924537,
+            "f1-score": 0.7577152280356229,
+            "support": 2441.0
+          },
+          "weighted avg": {
+            "precision": 0.8851690284039517,
+            "recall": 0.8439164276935682,
+            "f1-score": 0.8570005383559348,
+            "support": 2441.0
+          }
+        }
+      }
+    },
+    "Random Forest (Class Weighted)": {
+      "family": "Traditional ML",
+      "imbalance_strategy": "class_weight='balanced'",
+      "uses_smote": false,
+      "cv_metrics": {
+        "accuracy": 0.8777,
+        "precision": 0.5791,
+        "recall": 0.7995,
+        "f1_score": 0.6714,
+        "roc_auc": 0.9281,
+        "accuracy_std": 0.0041,
+        "precision_std": 0.0118,
+        "recall_std": 0.0209,
+        "f1_score_std": 0.0078,
+        "roc_auc_std": 0.0036
+      },
+      "test_metrics": {
+        "accuracy": 0.8759,
+        "precision": 0.5733,
+        "recall": 0.8089,
+        "f1_score": 0.671,
+        "roc_auc": 0.9281,
+        "confusion_matrix": [
+          [
+            1829,
+            230
+          ],
+          [
+            73,
+            309
+          ]
+        ],
+        "classification_report": {
+          "No Purchase (False)": {
+            "precision": 0.9616193480546793,
+            "recall": 0.8882952889752307,
+            "f1-score": 0.9235041656147438,
+            "support": 2059.0
+          },
+          "Purchase (True)": {
+            "precision": 0.5732838589981447,
+            "recall": 0.8089005235602095,
+            "f1-score": 0.6710097719869706,
+            "support": 382.0
+          },
+          "accuracy": 0.8758705448586644,
+          "macro avg": {
+            "precision": 0.7674516035264121,
+            "recall": 0.84859790626772,
+            "f1-score": 0.7972569688008573,
+            "support": 2441.0
+          },
+          "weighted avg": {
+            "precision": 0.9008474689806948,
+            "recall": 0.8758705448586644,
+            "f1-score": 0.883990499754109,
+            "support": 2441.0
+          }
+        }
+      }
+    },
+    "Random Forest (SMOTE)": {
+      "family": "Traditional ML",
+      "imbalance_strategy": "SMOTE (train fold only)",
+      "uses_smote": true,
+      "cv_metrics": {
+        "accuracy": 0.8935,
+        "precision": 0.6362,
+        "recall": 0.7451,
+        "f1_score": 0.6861,
+        "roc_auc": 0.9242,
+        "accuracy_std": 0.0041,
+        "precision_std": 0.0127,
+        "recall_std": 0.0242,
+        "f1_score_std": 0.0127,
+        "roc_auc_std": 0.0052
+      },
+      "test_metrics": {
+        "accuracy": 0.8894,
+        "precision": 0.6256,
+        "recall": 0.7304,
+        "f1_score": 0.6739,
+        "roc_auc": 0.9264,
+        "confusion_matrix": [
+          [
+            1892,
+            167
+          ],
+          [
+            103,
+            279
+          ]
+        ],
+        "classification_report": {
+          "No Purchase (False)": {
+            "precision": 0.9483709273182958,
+            "recall": 0.9188926663428849,
+            "f1-score": 0.9333991119881598,
+            "support": 2059.0
+          },
+          "Purchase (True)": {
+            "precision": 0.625560538116592,
+            "recall": 0.7303664921465969,
+            "f1-score": 0.6739130434782609,
+            "support": 382.0
+          },
+          "accuracy": 0.889389594428513,
+          "macro avg": {
+            "precision": 0.7869657327174439,
+            "recall": 0.8246295792447409,
+            "f1-score": 0.8036560777332104,
+            "support": 2441.0
+          },
+          "weighted avg": {
+            "precision": 0.8978532834530558,
+            "recall": 0.889389594428513,
+            "f1-score": 0.8927912962688721,
+            "support": 2441.0
+          }
+        }
+      }
+    },
+    "XGBoost (Class Weighted)": {
+      "family": "Traditional ML",
+      "imbalance_strategy": "scale_pos_weight=5.40",
+      "uses_smote": false,
+      "cv_metrics": {
+        "accuracy": 0.8774,
+        "precision": 0.5798,
+        "recall": 0.7837,
+        "f1_score": 0.6664,
+        "roc_auc": 0.9286,
+        "accuracy_std": 0.0056,
+        "precision_std": 0.0134,
+        "recall_std": 0.0257,
+        "f1_score_std": 0.0159,
+        "roc_auc_std": 0.005
+      },
+      "test_metrics": {
+        "accuracy": 0.8746,
+        "precision": 0.5704,
+        "recall": 0.8063,
+        "f1_score": 0.6681,
+        "roc_auc": 0.9336,
+        "confusion_matrix": [
+          [
+            1827,
+            232
+          ],
+          [
+            74,
+            308
+          ]
+        ],
+        "classification_report": {
+          "No Purchase (False)": {
+            "precision": 0.9610731194108364,
+            "recall": 0.8873239436619719,
+            "f1-score": 0.9227272727272727,
+            "support": 2059.0
+          },
+          "Purchase (True)": {
+            "precision": 0.5703703703703704,
+            "recall": 0.806282722513089,
+            "f1-score": 0.6681127982646421,
+            "support": 382.0
+          },
+          "accuracy": 0.8746415403523147,
+          "macro avg": {
+            "precision": 0.7657217448906034,
+            "recall": 0.8468033330875304,
+            "f1-score": 0.7954200354959574,
+            "support": 2441.0
+          },
+          "weighted avg": {
+            "precision": 0.8999307801509192,
+            "recall": 0.8746415403523147,
+            "f1-score": 0.8828818285467218,
+            "support": 2441.0
+          }
+        }
+      }
+    },
+    "XGBoost (SMOTE)": {
+      "family": "Traditional ML",
+      "imbalance_strategy": "SMOTE (train fold only)",
+      "uses_smote": true,
+      "cv_metrics": {
+        "accuracy": 0.8993,
+        "precision": 0.6826,
+        "recall": 0.6658,
+        "f1_score": 0.6739,
+        "roc_auc": 0.9292,
+        "accuracy_std": 0.0046,
+        "precision_std": 0.0163,
+        "recall_std": 0.022,
+        "f1_score_std": 0.0153,
+        "roc_auc_std": 0.0055
+      },
+      "test_metrics": {
+        "accuracy": 0.9,
+        "precision": 0.6751,
+        "recall": 0.6963,
+        "f1_score": 0.6856,
+        "roc_auc": 0.9359,
+        "confusion_matrix": [
+          [
+            1931,
+            128
+          ],
+          [
+            116,
+            266
+          ]
+        ],
+        "classification_report": {
+          "No Purchase (False)": {
+            "precision": 0.9433317049340498,
+            "recall": 0.9378338999514327,
+            "f1-score": 0.9405747686312713,
+            "support": 2059.0
+          },
+          "Purchase (True)": {
+            "precision": 0.6751269035532995,
+            "recall": 0.6963350785340314,
+            "f1-score": 0.6855670103092784,
+            "support": 382.0
+          },
+          "accuracy": 0.9000409668168783,
+          "macro avg": {
+            "precision": 0.8092293042436747,
+            "recall": 0.817084489242732,
+            "f1-score": 0.8130708894702748,
+            "support": 2441.0
+          },
+          "weighted avg": {
+            "precision": 0.9013594664549648,
+            "recall": 0.9000409668168783,
+            "f1-score": 0.9006677781851421,
+            "support": 2441.0
+          }
+        }
+      }
+    },
+    "MLP Neural Network (Keras)": {
+      "family": "Deep Learning (TensorFlow/Keras)",
+      "imbalance_strategy": "class_weight={0: 0.59, 1: 3.20}",
+      "uses_smote": false,
+      "validation_metrics": {
+        "best_epoch": 19,
+        "epochs_trained": 29,
+        "best_val_auc": 0.9136
+      },
+      "test_metrics": {
+        "accuracy": 0.837,
+        "precision": 0.4883,
+        "recall": 0.8717,
+        "f1_score": 0.6259,
+        "roc_auc": 0.9282,
+        "confusion_matrix": [
+          [
+            1710,
+            349
+          ],
+          [
+            49,
+            333
+          ]
+        ],
+        "classification_report": {
+          "No Purchase (False)": {
+            "precision": 0.9721432632177374,
+            "recall": 0.8305002428363283,
+            "f1-score": 0.8957569408067051,
+            "support": 2059.0
+          },
+          "Purchase (True)": {
+            "precision": 0.48826979472140764,
+            "recall": 0.8717277486910995,
+            "f1-score": 0.6259398496240601,
+            "support": 382.0
+          },
+          "accuracy": 0.8369520688242523,
+          "macro avg": {
+            "precision": 0.7302065289695725,
+            "recall": 0.8511139957637139,
+            "f1-score": 0.7608483952153826,
+            "support": 2441.0
+          },
+          "weighted avg": {
+            "precision": 0.8964203361527648,
+            "recall": 0.8369520688242523,
+            "f1-score": 0.8535323898719362,
+            "support": 2441.0
+          }
+        }
+      }
+    }
+  },
+  "feature_importance_top15": {
+    "Random Forest (SMOTE)": [
+      {
+        "feature": "PageValues",
+        "importance": 0.394743
+      },
+      {
+        "feature": "ExitRates",
+        "importance": 0.069869
+      },
+      {
+        "feature": "Administrative",
+        "importance": 0.06044
+      },
+      {
+        "feature": "ProductRelated_Duration",
+        "importance": 0.04955
+      },
+      {
+        "feature": "Month_Nov",
+        "importance": 0.047714
+      },
+      {
+        "feature": "ProductRelated",
+        "importance": 0.042801
+      },
+      {
+        "feature": "Administrative_Duration",
+        "importance": 0.039114
+      },
+      {
+        "feature": "BounceRates",
+        "importance": 0.034969
+      },
+      {
+        "feature": "TrafficType_2",
+        "importance": 0.028272
+      },
+      {
+        "feature": "Region_1",
+        "importance": 0.013994
+      },
+      {
+        "feature": "TrafficType_3",
+        "importance": 0.013989
+      },
+      {
+        "feature": "Informational",
+        "importance": 0.012317
+      },
+      {
+        "feature": "Month_May",
+        "importance": 0.012209
+      },
+      {
+        "feature": "TrafficType_1",
+        "importance": 0.011926
+      },
+      {
+        "feature": "OperatingSystems_2",
+        "importance": 0.010826
+      }
+    ],
+    "XGBoost (SMOTE)": [
+      {
+        "feature": "PageValues",
+        "importance": 0.222993
+      },
+      {
+        "feature": "Month_Nov",
+        "importance": 0.071252
+      },
+      {
+        "feature": "TrafficType_2",
+        "importance": 0.049014
+      },
+      {
+        "feature": "Month_May",
+        "importance": 0.027901
+      },
+      {
+        "feature": "Region_1",
+        "importance": 0.025724
+      },
+      {
+        "feature": "Month_Sep",
+        "importance": 0.023792
+      },
+      {
+        "feature": "Month_Mar",
+        "importance": 0.023689
+      },
+      {
+        "feature": "Region_3",
+        "importance": 0.022951
+      },
+      {
+        "feature": "TrafficType_3",
+        "importance": 0.022785
+      },
+      {
+        "feature": "TrafficType_1",
+        "importance": 0.021983
+      },
+      {
+        "feature": "VisitorType_New_Visitor",
+        "importance": 0.021785
+      },
+      {
+        "feature": "Administrative",
+        "importance": 0.02136
+      },
+      {
+        "feature": "VisitorType_Returning_Visitor",
+        "importance": 0.021248
+      },
+      {
+        "feature": "Region_4",
+        "importance": 0.017446
+      },
+      {
+        "feature": "ExitRates",
+        "importance": 0.017289
+      }
+    ]
+  },
+  "mlp_training_summary": {
+    "epochs_trained": 29,
+    "best_epoch": 19,
+    "best_val_auc": 0.9136,
+    "final_train_loss": 0.2959,
+    "final_val_loss": 0.3605,
+    "class_weights": {
+      "0": 0.5926,
+      "1": 3.1993
+    }
+  },
+  "best_traditional_ml_model": {
+    "name": "Random Forest (SMOTE)",
+    "selection_criterion": "5-fold Stratified CV F1-score (tie-break: ROC-AUC)",
+    "cv_f1_score": 0.6861,
+    "cv_roc_auc": 0.9242,
+    "test_f1_score": 0.6739,
+    "test_roc_auc": 0.9264
+  },
+  "best_overall_model": {
+    "name": "XGBoost (SMOTE)",
+    "selection_criterion": "Untouched test set F1-score (tie-break: ROC-AUC)",
+    "test_accuracy": 0.9,
+    "test_precision": 0.6751,
+    "test_recall": 0.6963,
+    "test_f1_score": 0.6856,
+    "test_roc_auc": 0.9359
+  }
+}
